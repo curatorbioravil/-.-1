@@ -1,0 +1,500 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Видозміни органів рослин</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="https://znohub.online/landing/assets/favicon/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://znohub.online/landing/assets/favicon/apple-touch-icon.png">
+</head><body>
+<style>
+/* Layout: one column. Orange banner, three mode tabs (Атлас, Сортування, Пари), then the active mode in a card.
+   Palette tokens: orange, peach, cream, ink, good/bad. Type: Onest. */
+:root {
+  --bg: #fff3e4;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --ink: #1b1410;
+  --muted: #6d5a4a;
+  --orange: #f95f00;
+  --orange2: #ff9433;
+  --orange-ink: #c24500;
+  --soft: #ffe6cc;
+  --line: #ffd2a3;
+  --good: #1f8a3d;
+  --good-bg: #e2f6e7;
+  --bad: #c62828;
+  --bad-bg: #fde4e2;
+  --illus: #fff9f1;
+  --warn-bg: #fff1c9;
+  --warn-line: #f0c24a;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a120c; --bg2: #1a120c; --card: #271a11; --ink: #fff1e3; --muted: #c9b29d;
+    --orange: #ff7a1f; --orange2: #ffa347; --orange-ink: #ffa75c; --soft: #3a2415; --line: #5a3718;
+    --good: #5ed07a; --good-bg: #17331f; --bad: #ff8a80; --bad-bg: #3d1b19; --illus: #fff9f1;
+    --warn-bg: #3b2f10; --warn-line: #8a6a1c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a120c; --bg2: #1a120c; --card: #271a11; --ink: #fff1e3; --muted: #c9b29d;
+  --orange: #ff7a1f; --orange2: #ffa347; --orange-ink: #ffa75c; --soft: #3a2415; --line: #5a3718;
+  --good: #5ed07a; --good-bg: #17331f; --bad: #ff8a80; --bad-bg: #3d1b19; --illus: #fff9f1;
+  --warn-bg: #3b2f10; --warn-line: #8a6a1c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 380px, var(--bg) 100%);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.brand b { color: var(--orange-ink); font-weight: 800; letter-spacing: .02em; }
+.logo-link { display: inline-flex; color: var(--ink); line-height: 0; }
+.logo-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
+.logo { height: 26px; width: auto; display: block; }
+@media (max-width: 420px) { .logo { height: 22px; } .brand { font-size: 12px; } }
+
+.banner { position: relative; overflow: hidden; background: linear-gradient(90deg, #f95700 0%, #ff8226 100%); color: #fff; border-radius: 18px; padding: 22px 24px; text-align: center; min-width: 0; }
+.banner::before, .banner::after { content: ""; position: absolute; top: 0; bottom: 0; width: 70px; background: rgba(255,255,255,.13); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%); }
+.banner::before { left: 14px; }
+.banner::after { right: 14px; transform: scaleX(-1); }
+.banner h1 { position: relative; z-index: 1; margin: 0; font-size: clamp(20px, 5vw, 28px); font-weight: 800; text-wrap: balance; line-height: 1.2; }
+.banner p { position: relative; z-index: 1; margin: 6px 0 0; font-size: 14px; opacity: .95; }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--soft); padding: 6px; border-radius: 18px; }
+.tab { font: inherit; font-weight: 700; font-size: 15px; color: var(--orange-ink); background: transparent; border: 0; border-radius: 13px; padding: 11px 6px; cursor: pointer; min-width: 0; }
+.tab[aria-selected="true"] { background: linear-gradient(90deg, #f95700, #ff8226); color: #fff; }
+button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.callout { background: var(--soft); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 18px; }
+.callout strong { color: var(--orange-ink); }
+h2.q { margin: 0; font-size: clamp(19px, 4.6vw, 23px); font-weight: 800; line-height: 1.3; text-wrap: balance; }
+h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.progress-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--orange2)); border-radius: 99px; transition: width .35s ease; }
+.streak { color: var(--orange-ink); font-weight: 800; }
+
+.organs { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 99px; padding: 8px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.chip[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
+.chip .n { font-variant-numeric: tabular-nums; opacity: .8; font-weight: 600; }
+
+.detail { display: grid; grid-template-columns: 150px 1fr; gap: 18px; background: var(--soft); border: 1.5px solid var(--line); border-radius: 20px; padding: 18px; min-width: 0; }
+.detail .art { background: var(--illus); border-radius: 16px; padding: 10px; align-self: start; }
+.detail .art svg { width: 100%; height: auto; display: block; }
+.detail .txt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.detail h3 { font-size: clamp(20px, 5vw, 24px); line-height: 1.2; }
+.pill { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; background: var(--card); color: var(--orange-ink); border: 1.5px solid var(--line); }
+.lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.detail p { margin: 0; font-size: 16px; }
+.ex { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex span { background: var(--card); border: 1.5px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 600; }
+.trap { background: var(--warn-bg); border: 1.5px solid var(--warn-line); border-radius: 14px; padding: 10px 14px; font-size: 15px; }
+.trap b { color: var(--orange-ink); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.mod { position: relative; font: inherit; text-align: left; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: border-color .15s, background .15s, transform .1s; }
+.mod:hover { border-color: var(--orange); background: var(--soft); }
+.mod:active { transform: scale(.98); }
+.mod[aria-current="true"] { border-color: var(--orange); background: var(--soft); }
+.mod .ico { background: var(--illus); border-radius: 12px; padding: 6px; }
+.mod .ico svg { width: 100%; height: 64px; display: block; }
+.mod .nm { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.mod .ok { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--good); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+
+.opts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opt { font: inherit; font-weight: 800; font-size: 17px; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px 10px; cursor: pointer; min-width: 0; transition: border-color .15s, background .15s, transform .1s; }
+.opt:hover:not(:disabled) { border-color: var(--orange); background: var(--soft); }
+.opt:active:not(:disabled) { transform: scale(.98); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.dim { opacity: .55; }
+.item { background: var(--soft); border: 1.5px solid var(--line); border-radius: 18px; padding: 20px; text-align: center; font-size: clamp(22px, 6vw, 30px); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.item .pic { width: 160px; max-width: 55%; margin: 0 auto 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 10px; }
+.item .pic svg { width: 100%; height: auto; display: block; }
+.item small { display: block; font-size: 15px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+.feedback { border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.feedback.good { background: var(--good-bg); border: 1.5px solid var(--good); }
+.feedback.bad { background: var(--bad-bg); border: 1.5px solid var(--bad); }
+.feedback .verdict { font-weight: 800; font-size: 17px; }
+.feedback.good .verdict { color: var(--good); }
+.feedback.bad .verdict { color: var(--bad); }
+.feedback p { margin: 0; }
+
+.btn { font: inherit; font-weight: 800; font-size: 17px; color: #fff; border: 0; cursor: pointer; background: linear-gradient(90deg, #f95700, #ff8226); border-radius: 16px; padding: 15px 26px; width: 100%; transition: transform .1s, filter .15s; }
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: scale(.98); }
+
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col h3 { font-size: 13px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.pb { font: inherit; text-align: left; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 600; min-width: 0; transition: border-color .15s, background .15s; }
+.pb.name { font-weight: 800; display: flex; flex-direction: column; gap: 2px; }
+.pb.name small { font-weight: 600; font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.pb:hover:not(:disabled) { border-color: var(--orange); }
+.pb.sel { border-color: var(--orange); background: var(--soft); }
+.pb.done { border-color: var(--good); background: var(--good-bg); cursor: default; }
+.pb.shake { border-color: var(--bad); background: var(--bad-bg); animation: shake .35s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.score { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.score .big { font-size: clamp(54px, 16vw, 84px); font-weight: 800; line-height: 1; color: var(--orange-ink); font-variant-numeric: tabular-nums; }
+.score .big small { font-size: .4em; color: var(--muted); font-weight: 700; }
+.score h2 { margin: 6px 0 0; font-size: clamp(22px, 5.5vw, 28px); font-weight: 800; text-wrap: balance; }
+.score p { margin: 0; max-width: 46ch; color: var(--muted); font-size: 17px; }
+.review { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.review li { background: var(--soft); border-radius: 14px; padding: 12px 16px; font-size: 15px; }
+.review b { color: var(--orange-ink); }
+
+@media (max-width: 560px) {
+  .detail { grid-template-columns: 1fr; }
+  .detail .art { max-width: 160px; }
+  .card { padding: 16px; }
+  .banner { padding: 18px 16px; }
+  .banner::before, .banner::after { width: 40px; }
+  .opts3 { grid-template-columns: 1fr; }
+  .pairs { gap: 10px; }
+  .pb { padding: 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <div class="brand"><a class="logo-link" href="https://znohub.online/" target="_blank" rel="noopener" aria-label="ZNOHUB — на головну"><svg class="logo" width="139" height="30" role="img" aria-label="ZNOHUB" viewBox="0 0 139 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_316_16148)"><mask id="mask0_316_16148" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="139" height="30"><path d="M139 0H0V30H139V0Z" fill="white"/></mask><g mask="url(#mask0_316_16148)"><path d="M17.53 29.5582H0L8.85331 13.7598H0V8.36816H17.53L8.67664 24.1665H17.53V29.5582Z" fill="currentColor"/><path d="M25.8728 29.558H20.5137V8.32837H21.8093L23.5759 10.3899C24.4397 9.597 25.4149 8.98911 26.5009 8.56623C27.6003 8.13015 28.7454 7.91211 29.9364 7.91211C31.2188 7.91211 32.4294 8.1632 33.5679 8.66535C34.7066 9.1543 35.7011 9.83486 36.5518 10.707C37.4024 11.566 38.0697 12.5769 38.5541 13.7399C39.0514 14.8895 39.3 16.1185 39.3 17.4268V29.558H33.9409V17.4268C33.9409 16.8718 33.8363 16.3498 33.6268 15.8609C33.4175 15.3586 33.1295 14.9226 32.7631 14.5525C32.3967 14.1825 31.9713 13.8918 31.487 13.6804C31.0029 13.4689 30.486 13.3633 29.9364 13.3633C29.3735 13.3633 28.8435 13.4689 28.3461 13.6804C27.849 13.8918 27.4171 14.1825 27.0506 14.5525C26.6841 14.9226 26.3963 15.3586 26.1868 15.8609C25.9775 16.3498 25.8728 16.8718 25.8728 17.4268V29.558Z" fill="currentColor"/><path d="M69.0016 29.5141H63.6455V0H69.0016V9.32546C69.6427 8.83914 70.3031 8.49741 70.9833 8.30026C71.6634 8.08995 72.3567 7.9848 73.0629 7.9848C74.3579 7.9848 75.5743 8.23454 76.7123 8.73399C77.8503 9.22031 78.8377 9.89721 79.675 10.7647C80.5251 11.619 81.1921 12.6245 81.6762 13.7811C82.1732 14.9246 82.4218 16.1471 82.4218 17.4483V29.5141H77.0262V17.4483H77.0655C77.0655 16.8963 76.9608 16.3771 76.7515 15.8907C76.5423 15.3912 76.2546 14.9576 75.8883 14.5895C75.522 14.2215 75.097 13.9324 74.613 13.722C74.129 13.5118 73.6123 13.4066 73.0629 13.4066C72.5006 13.4066 71.9709 13.5118 71.4738 13.722C70.9767 13.9324 70.5452 14.2215 70.1789 14.5895C69.8126 14.9576 69.5248 15.3912 69.3156 15.8907C69.1063 16.3771 69.0016 16.8963 69.0016 17.4483V29.5141Z" fill="currentColor"/><path d="M101.531 27.0495C101.099 27.4437 100.635 27.8182 100.138 28.1731C99.6539 28.515 99.1438 28.8172 98.6076 29.0801C98.0712 29.3299 97.5152 29.527 96.9398 29.6716C96.3774 29.8292 95.8018 29.9081 95.2133 29.9081C93.9184 29.9081 92.7019 29.6781 91.564 29.2181C90.426 28.758 89.4253 28.1074 88.5621 27.2662C87.7118 26.4119 87.0383 25.3801 86.5412 24.171C86.0574 22.9485 85.8154 21.5816 85.8154 20.07V8.39844H91.152V20.07C91.152 20.7799 91.2565 21.4172 91.4658 21.9825C91.6882 22.5345 91.9825 23.0011 92.3488 23.3824C92.7151 23.7634 93.1401 24.0526 93.6241 24.2497C94.121 24.447 94.6508 24.5455 95.2133 24.5455C95.7626 24.5455 96.2792 24.4206 96.7632 24.171C97.2603 23.9081 97.6919 23.5664 98.0582 23.1456C98.4244 22.7251 98.7123 22.252 98.9214 21.7261C99.1308 21.1872 99.2354 20.6352 99.2354 20.07V8.39844H104.592V29.5137H103.297L101.531 27.0495Z" fill="currentColor"/><path d="M129.724 18.7692C129.724 20.4254 129.444 21.9369 128.882 23.3039C128.318 24.6708 127.553 25.8471 126.585 26.8329C125.618 27.8055 124.48 28.5612 123.172 29.1001C121.877 29.639 120.484 29.9085 118.993 29.9085C117.515 29.9085 116.122 29.6325 114.814 29.0805C113.519 28.5285 112.381 27.7595 111.4 26.7736C110.432 25.788 109.667 24.6181 109.104 23.2644C108.542 21.8975 108.261 20.399 108.261 18.7692V0H113.637V9.85779C113.924 9.48975 114.271 9.16116 114.676 8.872C115.095 8.58285 115.54 8.34625 116.011 8.16225C116.495 7.97822 116.992 7.84022 117.502 7.74821C118.012 7.64306 118.509 7.59049 118.993 7.59049C120.484 7.59049 121.877 7.87309 123.172 8.43826C124.48 8.9903 125.618 9.76578 126.585 10.7647C127.553 11.7636 128.318 12.9465 128.882 14.3135C129.444 15.6672 129.724 17.1526 129.724 18.7692ZM124.329 18.7692C124.329 17.9544 124.186 17.1985 123.898 16.502C123.623 15.7921 123.244 15.181 122.76 14.6684C122.276 14.1559 121.707 13.7549 121.053 13.4658C120.412 13.1766 119.725 13.032 118.993 13.032C118.26 13.032 117.567 13.1962 116.913 13.5249C116.272 13.8404 115.71 14.2675 115.226 14.8064C114.742 15.3321 114.363 15.9433 114.088 16.64C113.813 17.3234 113.676 18.0332 113.676 18.7692C113.676 19.5841 113.813 20.3399 114.088 21.0365C114.363 21.7331 114.742 22.3378 115.226 22.8504C115.71 23.3629 116.272 23.7705 116.913 24.0727C117.567 24.3617 118.26 24.5065 118.993 24.5065C119.725 24.5065 120.412 24.3617 121.053 24.0727C121.707 23.7705 122.276 23.3629 122.76 22.8504C123.244 22.3378 123.623 21.7331 123.898 21.0365C124.186 20.3399 124.329 19.5841 124.329 18.7692Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M51.5303 28.9775C57.1967 28.9775 61.7902 24.3661 61.7902 18.6782C61.7902 12.9902 57.1967 8.37891 51.5303 8.37891C45.8639 8.37891 41.2705 12.9902 41.2705 18.6782C41.2705 24.3661 45.8639 28.9775 51.5303 28.9775ZM51.1415 13.1005C50.5364 12.5738 49.6208 12.6395 49.0966 13.247C48.5721 13.8543 48.6375 14.7735 49.2426 15.3001L52.9433 18.5195L49.1928 22.1017C48.6127 22.6558 48.5899 23.5771 49.1418 24.1592C49.6938 24.7417 50.6114 24.7645 51.1915 24.2103L55.9205 19.6932C56.6356 19.01 56.609 17.8568 55.8628 17.2075L51.1415 13.1005Z" fill="#0C01FF"/><path d="M139 25.8345C139 27.8912 137.364 29.5585 135.348 29.5585C133.331 29.5585 131.695 27.8912 131.695 25.8345C131.695 23.7777 133.331 22.1104 135.348 22.1104C137.364 22.1104 139 23.7777 139 25.8345Z" fill="currentColor"/></g></g><defs><clipPath id="clip0_316_16148"><rect width="139" height="30" fill="white"/></clipPath></defs></svg></a><span><b>НМТ · Біологія</b> · Органи рослин</span></div>
+  <div class="banner">
+    <h1>Видозміни органів рослин</h1>
+    <p>Корінь, пагін чи листок? Вивчай, сортуй і шукай пари</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="app" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  /* ---------- Малюнки (схематичні, viewBox 100x100) ---------- */
+  var ICON = {
+    koreneplid: '<path d="M38 28 L62 28 L52 92 Q50 96 48 92 Z" fill="#f28c1e" stroke="#b85c00" stroke-width="3" stroke-linejoin="round"/><path d="M42 40h8M44 54h8M46 68h6" stroke="#b85c00" stroke-width="2" stroke-linecap="round"/><path d="M50 28 C44 14 36 10 32 6 M50 28 C50 14 50 8 50 4 M50 28 C56 14 64 10 68 6" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>',
+    bulbokoreni: '<g fill="#d9a35b" stroke="#8a5a2b" stroke-width="3"><ellipse cx="30" cy="62" rx="9" ry="22" transform="rotate(18 30 62)"/><ellipse cx="50" cy="66" rx="9" ry="24"/><ellipse cx="70" cy="62" rx="9" ry="22" transform="rotate(-18 70 62)"/></g><rect x="42" y="12" width="16" height="24" rx="4" fill="#8aa05a" stroke="#4f6b2c" stroke-width="3"/>',
+    povitriani: '<rect x="8" y="22" width="84" height="14" rx="7" fill="#8a5a2b"/><path d="M26 36 C22 54 30 66 24 86 M40 36 C38 56 46 70 42 90 M56 36 C58 52 52 68 58 88 M72 36 C76 52 70 64 76 82" fill="none" stroke="#c9b79c" stroke-width="3" stroke-linecap="round"/><path d="M30 22 C26 10 20 6 14 4 M44 22 C44 10 48 4 52 2 M60 22 C66 12 74 8 80 8" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>',
+    dyhalni: '<rect x="4" y="62" width="92" height="34" fill="#7a5230"/><rect x="4" y="50" width="92" height="14" fill="#6aaed6" opacity=".75"/><g fill="#8a5a2b" stroke="#5a381b" stroke-width="2"><path d="M18 62 L22 22 L26 62Z"/><path d="M38 62 L43 12 L48 62Z"/><path d="M58 62 L62 26 L66 62Z"/><path d="M76 62 L80 34 L84 62Z"/></g>',
+    oporni: '<rect x="43" y="6" width="14" height="44" rx="4" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/><path d="M43 36 L18 88 M45 44 L34 90 M55 44 L66 90 M57 36 L82 88" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M4 92 H96" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>',
+    prysoski: '<rect x="40" y="4" width="20" height="92" rx="8" fill="#4caf50" stroke="#2e7d32" stroke-width="3"/><path d="M10 16 C70 22 80 30 30 36 C80 44 74 52 24 58 C80 66 78 74 28 80 C70 86 80 90 90 92" fill="none" stroke="#e5b800" stroke-width="3.5" stroke-linecap="round"/><g fill="#b88a00"><circle cx="50" cy="22" r="3.5"/><circle cx="50" cy="39" r="3.5"/><circle cx="50" cy="60" r="3.5"/><circle cx="50" cy="82" r="3.5"/></g>',
+    prychipky: '<rect x="48" y="2" width="50" height="96" fill="#b8bcc2"/><path d="M52 4 H96 M52 24 H96 M52 44 H96 M52 64 H96 M52 84 H96" stroke="#9298a0" stroke-width="2"/><path d="M42 6 C34 30 50 56 40 94" fill="none" stroke="#4f6b2c" stroke-width="4" stroke-linecap="round"/><path d="M42 20 L52 18 M38 40 L50 42 M42 62 L52 64 M40 82 L50 84" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/><path d="M38 28 C24 24 18 32 24 40 C30 40 36 36 38 28 Z M40 70 C26 66 20 74 26 82 C32 82 38 78 40 70 Z" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>',
+    vus: '<path d="M10 70 H90" stroke="#a8c06a" stroke-width="3"/><g fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"><path d="M14 70 C8 50 14 40 18 30 M14 70 C22 52 30 46 34 38 M14 70 C14 56 18 50 24 46"/><path d="M82 70 C76 52 80 44 84 34 M82 70 C90 56 94 48 96 42 M82 70 C84 58 90 52 92 50"/></g><path d="M14 70 v14 M82 70 v14" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="70" r="4" fill="#a8c06a"/>',
+    vusykyp: '<rect x="46" y="4" width="8" height="92" fill="#b89a6a"/><path d="M50 90 C20 86 20 74 50 72 C80 70 80 58 50 56 C20 54 20 42 50 40 C80 38 80 26 50 24" fill="none" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/><path d="M50 24 C62 22 66 14 58 10 C52 8 50 14 54 16" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>',
+    koliuchkyp: '<path d="M6 70 C30 58 60 62 94 46" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><g fill="#5a381b"><path d="M26 62 L20 34 L34 58Z"/><path d="M50 62 L48 30 L60 60Z"/><path d="M72 56 L78 28 L84 52Z"/></g><path d="M30 66 C28 78 36 84 42 82 M62 60 C66 74 72 76 78 74" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>',
+    nadzemna: '<circle cx="50" cy="62" r="28" fill="#c8e6a8" stroke="#6a9a3a" stroke-width="3"/><path d="M50 34 C46 20 38 12 30 6 M50 34 C50 20 52 12 52 4 M50 34 C56 20 64 14 74 8" fill="none" stroke="#6a9a3a" stroke-width="5" stroke-linecap="round"/><path d="M40 86 L36 96 M50 90 L50 98 M60 86 L64 96" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><path d="M34 56 C38 50 44 48 50 48" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>',
+    korenevysche: '<g fill="#d9a35b" stroke="#8a5a2b" stroke-width="3"><ellipse cx="22" cy="64" rx="16" ry="12"/><ellipse cx="46" cy="58" rx="16" ry="11"/><ellipse cx="70" cy="62" rx="16" ry="11"/><ellipse cx="88" cy="52" rx="8" ry="7"/></g><path d="M34 54 v20 M58 52 v20 M80 52 v20" stroke="#8a5a2b" stroke-width="2" opacity=".7"/><path d="M46 48 C44 34 40 28 36 22 M70 52 C72 38 80 30 86 24" fill="none" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/><path d="M22 76 l-6 12 M44 69 l-2 14 M68 72 l6 12" stroke="#c9b79c" stroke-width="2.5" stroke-linecap="round"/>',
+    pidzemna: '<path d="M16 58 C14 34 40 20 62 26 C86 32 92 56 80 72 C68 88 36 90 22 76 C18 72 16 66 16 58 Z" fill="#c99a5b" stroke="#7a5230" stroke-width="3"/><g fill="#7a5230"><circle cx="38" cy="46" r="3"/><circle cx="62" cy="40" r="3"/><circle cx="52" cy="66" r="3"/><circle cx="74" cy="60" r="3"/><circle cx="32" cy="66" r="3"/></g><path d="M62 26 C60 14 66 8 72 6" fill="none" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>',
+    tsybulyna: '<path d="M50 8 C52 24 80 34 80 62 C80 82 66 92 50 92 C34 92 20 82 20 62 C20 34 48 24 50 8Z" fill="#e3a8c0" stroke="#a45778" stroke-width="3"/><path d="M50 18 C46 38 36 50 36 66 C36 80 42 88 50 90 M50 18 C54 38 64 50 64 66 C64 80 58 88 50 90" fill="none" stroke="#a45778" stroke-width="2.5"/><path d="M42 92 L38 98 M50 94 V99 M58 92 L62 98" stroke="#c9b79c" stroke-width="3" stroke-linecap="round"/>',
+    bulbotsyb: '<path d="M50 14 C74 30 84 52 78 72 C72 90 28 90 22 72 C16 52 26 30 50 14Z" fill="#e8d3a3" stroke="#8a5a2b" stroke-width="3"/><path d="M50 14 C40 40 36 62 40 86 M50 14 C60 40 64 62 60 86 M30 40 L70 40 M24 60 L76 60" fill="none" stroke="#8a5a2b" stroke-width="2" opacity=".8"/><path d="M50 14 C48 6 52 2 56 0" stroke="#4caf50" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 86 l-4 10 M50 88 v10 M62 86 l4 10" stroke="#c9b79c" stroke-width="3" stroke-linecap="round"/>',
+    koliuchkyl: '<path d="M50 90 C20 90 14 60 24 40 C32 24 68 24 76 40 C86 60 80 90 50 90Z" fill="#6ab04c" stroke="#2e7d32" stroke-width="3"/><g stroke="#f5f0e0" stroke-width="2.5" stroke-linecap="round"><path d="M34 50 l-8 -6 m8 6 l-9 2 m9 -2 l-4 -9"/><path d="M52 40 l-6 -8 m6 8 l8 -7 m-8 7 v-11"/><path d="M68 56 l9 -5 m-9 5 l9 4 m-9 -4 l4 -9"/><path d="M46 72 l-8 5 m8 -5 l9 5 m-9 -5 v10"/></g>',
+    vusykyl: '<path d="M50 96 C48 70 50 54 50 40" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/><g fill="#6ab04c" stroke="#2e7d32" stroke-width="2.5"><ellipse cx="34" cy="76" rx="14" ry="8" transform="rotate(-24 34 76)"/><ellipse cx="66" cy="76" rx="14" ry="8" transform="rotate(24 66 76)"/><ellipse cx="34" cy="56" rx="12" ry="7" transform="rotate(-24 34 56)"/><ellipse cx="66" cy="56" rx="12" ry="7" transform="rotate(24 66 56)"/></g><path d="M50 40 C34 34 30 22 42 18 C54 14 58 24 50 28 M50 40 C66 34 74 22 62 16" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>',
+    peliustky: '<g fill="#ef6c9a" stroke="#b03a6a" stroke-width="2.5"><ellipse cx="50" cy="26" rx="12" ry="20"/><ellipse cx="50" cy="26" rx="12" ry="20" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="12" ry="20" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="12" ry="20" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="12" ry="20" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="12" ry="20" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="11" fill="#f2c230" stroke="#b88a00" stroke-width="2.5"/>',
+    miasysti: '<g fill="#58b368" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"><path d="M50 90 C36 62 38 30 50 8 C62 30 64 62 50 90Z" transform="rotate(-40 50 90)"/><path d="M50 90 C36 62 38 30 50 8 C62 30 64 62 50 90Z" transform="rotate(40 50 90)"/><path d="M50 90 C36 62 38 30 50 8 C62 30 64 62 50 90Z" transform="rotate(-15 50 90)"/><path d="M50 90 C36 62 38 30 50 8 C62 30 64 62 50 90Z" transform="rotate(15 50 90)"/></g><path d="M38 94 H62" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/>',
+    pastky: '<path d="M48 92 C44 80 46 68 50 58" stroke="#4caf50" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 58 C20 62 8 38 22 20 C34 8 48 26 50 58Z" fill="#e0603c" stroke="#8a1f14" stroke-width="3"/><path d="M50 58 C80 62 92 38 78 20 C66 8 52 26 50 58Z" fill="#e0603c" stroke="#8a1f14" stroke-width="3"/><g stroke="#8a1f14" stroke-width="2.5" stroke-linecap="round"><path d="M22 20 l-5 -4 M30 12 l-3 -6 M42 14 l0 -7 M78 20 l5 -4 M70 12 l3 -6 M58 14 l0 -7"/></g>',
+    luski: '<path d="M50 6 C60 26 82 36 80 64 C78 84 64 92 50 92 C36 92 22 84 20 64 C18 36 40 26 50 6Z" fill="#b9792f" stroke="#6b4412" stroke-width="3"/><path d="M50 6 C44 30 30 50 34 78 M50 6 C56 30 70 50 66 78 M50 20 C48 50 46 70 50 90" fill="none" stroke="#6b4412" stroke-width="2" opacity=".8"/><path d="M34 80 l-8 6 M66 80 l8 6" stroke="#6b4412" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+  function icon(id) { return '<svg viewBox="0 0 100 100" aria-hidden="true">' + ICON[id] + '</svg>'; }
+  /* ---------- Малюнки в стилі НМТ (чорно-білі, для «Сортування») ---------- */
+  var ICON_NMT = {
+"koreneplid": "<path d=\"M41 30 Q50 27 59 30 Q57 56 51 91 Q50 94 49 91 Q43 56 41 30Z\" fill=\"#fff\"/><path d=\"M43 40 Q47 41 50 40 M50 47 Q54 48 57 46 M44 55 Q47 56 50 55 M51 63 Q53 64 55 62 M46 71 Q48 72 50 71 M50 79 Q51 80 53 79\" stroke-width=\"1\"/><path d=\"M42 44 L34 48 M58 52 L66 54 M45 64 L38 70 M55 68 L62 73 M48 80 L43 86\" stroke-width=\"1\"/><path d=\"M47 30 Q40 18 28 10 M50 30 Q50 16 49 4 M53 30 Q60 18 72 10\"/><path d=\"M38 20 L33 22 M35 17 L37 12 M32 14 L27 15 M30 12 L31 7 M50 20 L45 18 M50 20 L55 18 M50 12 L46 9 M50 12 L54 9 M62 20 L67 22 M65 17 L63 12 M68 14 L73 15 M70 12 L69 7\"/>",
+"bulbokoreni": "<path d=\"M46 4 V30 M54 4 V30 M44 30 Q50 33 56 30\"/><path d=\"M45 32 Q30 40 26 60 Q24 76 30 80 Q37 72 40 56 Q43 42 48 34Z\" fill=\"#fff\"/><path d=\"M50 34 Q43 50 44 68 Q46 84 52 87 Q57 72 56 56 Q55 42 50 34Z\" fill=\"#fff\"/><path d=\"M55 32 Q70 40 74 60 Q76 74 70 79 Q63 70 60 56 Q57 42 52 34Z\" fill=\"#fff\"/><path d=\"M30 80 L28 90 M52 87 L52 97 M70 79 L73 89\"/><path d=\"M31 58 L36 56 M30 66 L35 64 M48 58 L53 57 M48 68 L53 67 M64 56 L69 58 M66 64 L71 66\" stroke-width=\"1\"/>",
+"povitriani": "<path d=\"M2 32 Q50 26 98 34 M2 42 Q50 36 98 44\"/><path d=\"M10 37 l6 -1 M26 35 l7 -1 M74 37 l7 1 M88 39 l6 1\" stroke-width=\"1\"/><path d=\"M36 40 Q30 62 36 90\" stroke-width=\"5\"/><path d=\"M36 40 Q30 62 36 90\" stroke=\"#fff\" stroke-width=\"2.4\"/><path d=\"M46 41 Q46 64 42 94\" stroke-width=\"5\"/><path d=\"M46 41 Q46 64 42 94\" stroke=\"#fff\" stroke-width=\"2.4\"/><path d=\"M56 41 Q60 62 56 86\" stroke-width=\"5\"/><path d=\"M56 41 Q60 62 56 86\" stroke=\"#fff\" stroke-width=\"2.4\"/><path d=\"M64 40 Q72 58 70 80\" stroke-width=\"5\"/><path d=\"M64 40 Q72 58 70 80\" stroke=\"#fff\" stroke-width=\"2.4\"/><path d=\"M48 30 Q34 10 16 8 Q30 18 46 31Z\" fill=\"#fff\"/><path d=\"M52 30 Q64 8 84 6 Q70 18 54 31Z\" fill=\"#fff\"/><path d=\"M50 30 Q49 18 56 12\"/><circle cx=\"59\" cy=\"10\" r=\"3.5\" fill=\"#fff\"/>",
+"dyhalni": "<path d=\"M2 56 Q8 53 14 56 T26 56 T38 56 T50 56 T62 56 T74 56 T86 56 T98 56\" stroke-width=\"1\"/><path d=\"M2 70 H98\"/><path d=\"M2 84 Q50 78 98 86\" stroke-width=\"6\"/><path d=\"M2 84 Q50 78 98 86\" stroke=\"#fff\" stroke-width=\"3.4\"/><path d=\"M14 80 L17 40 Q18 37 19 40 L22 80Z\" fill=\"#fff\"/><path d=\"M16 72 l3 -2 M16 64 l3 -2\" stroke-width=\".8\"/><path d=\"M36 80 L39 28 Q40 25 41 28 L44 80Z\" fill=\"#fff\"/><path d=\"M38 72 l3 -2 M38 64 l3 -2\" stroke-width=\".8\"/><path d=\"M58 80 L61 44 Q62 41 63 44 L66 80Z\" fill=\"#fff\"/><path d=\"M60 72 l3 -2 M60 64 l3 -2\" stroke-width=\".8\"/><path d=\"M78 80 L81 34 Q82 31 83 34 L86 80Z\" fill=\"#fff\"/><path d=\"M80 72 l3 -2 M80 64 l3 -2\" stroke-width=\".8\"/><g fill=\"#1b1b1b\" stroke=\"none\"><circle cx=\"10\" cy=\"76\" r=\"1\"/><circle cx=\"28\" cy=\"90\" r=\"1\"/><circle cx=\"30\" cy=\"74\" r=\"1\"/><circle cx=\"50\" cy=\"92\" r=\"1\"/><circle cx=\"52\" cy=\"74\" r=\"1\"/><circle cx=\"72\" cy=\"76\" r=\"1\"/><circle cx=\"70\" cy=\"92\" r=\"1\"/><circle cx=\"92\" cy=\"74\" r=\"1\"/><circle cx=\"90\" cy=\"93\" r=\"1\"/><circle cx=\"8\" cy=\"94\" r=\"1\"/></g>",
+"oporni": "<path d=\"M46 2 V84 M54 2 V84\"/><path d=\"M46 20 H54 M46 42 H54 M46 62 H54\" stroke-width=\"1.2\"/><path d=\"M54 20 Q76 18 94 30 Q76 24 54 25Z\" fill=\"#fff\"/><path d=\"M46 42 Q24 38 6 48 Q24 44 46 47Z\" fill=\"#fff\"/><path d=\"M46 64 Q30 72 22 86 M46 69 Q38 76 36 86 M54 64 Q70 72 78 86 M54 69 Q62 76 64 86\" stroke-width=\"2\"/><path d=\"M2 86 H98\"/><path d=\"M22 86 l-3 9 M36 86 l-1 9 M64 86 l1 9 M78 86 l3 9 M50 86 l0 10\" stroke-width=\"1\"/><path d=\"M8 90 l4 4 M88 90 l4 4\" stroke-width=\".8\"/>",
+"prysoski": "<path d=\"M42 0 V100 M56 0 V100\"/><path d=\"M30 96 Q60 90 58 82 Q56 76 40 74 Q30 72 42 66 Q60 60 58 52 Q56 46 40 44 Q30 42 42 36 Q60 30 58 22 Q56 16 40 14 Q32 12 44 6\" stroke-width=\"2\"/><path d=\"M57 82 l-5 0 M41 70 l5 0 M57 52 l-5 0 M41 40 l5 0 M57 22 l-5 0\" stroke-width=\"2.2\"/><g fill=\"#fff\"><circle cx=\"64\" cy=\"58\" r=\"2.6\"/><circle cx=\"68\" cy=\"55\" r=\"2.6\"/><circle cx=\"67\" cy=\"61\" r=\"2.6\"/><circle cx=\"30\" cy=\"30\" r=\"2.6\"/><circle cx=\"27\" cy=\"34\" r=\"2.6\"/></g><path d=\"M58 58 H62 M42 36 L32 32\" stroke-width=\"1\"/>",
+"prychipky": "<path d=\"M60 0 V100\"/><path d=\"M60 14 H100 M60 34 H100 M60 54 H100 M60 74 H100 M60 94 H100 M80 0 V14 M70 14 V34 M90 14 V34 M80 34 V54 M70 54 V74 M90 54 V74 M80 74 V94\" stroke-width=\"1\"/><path d=\"M52 100 Q57 70 53 50 Q48 30 55 2\" stroke-width=\"2.5\"/><path d=\"M55 88 L60 87 M56 78 L60 79 M54 62 L60 61 M52 46 L60 47 M53 32 L60 31 M54 18 L60 19 M55 10 L60 9\" stroke-width=\"1\"/><path d=\"M52 66 Q42 66 32 62 L22 68 L26 58 L16 52 L29 51 L31 40 L38 49 Q46 54 52 62Z\" fill=\"#fff\"/><path d=\"M51 63 L27 55 M38 58 L31 44 M38 58 L24 64\" stroke-width=\"1\"/><g transform=\"translate(2,-40)\"><path d=\"M52 66 Q42 66 32 62 L22 68 L26 58 L16 52 L29 51 L31 40 L38 49 Q46 54 52 62Z\" fill=\"#fff\"/><path d=\"M51 63 L27 55 M38 58 L31 44 M38 58 L24 64\" stroke-width=\"1\"/></g>",
+"vus": "<path d=\"M2 70 H98\"/><path d=\"M20 70 Q16 52 12 42 M20 70 Q20 50 22 36 M20 70 Q26 54 32 44\" /><ellipse cx=\"7\" cy=\"36\" rx=\"4.5\" ry=\"7\" transform=\"rotate(-30 7 36)\" fill=\"#fff\"/><ellipse cx=\"12\" cy=\"32\" rx=\"4.5\" ry=\"7\" transform=\"rotate(0 12 32)\" fill=\"#fff\"/><ellipse cx=\"17\" cy=\"37\" rx=\"4.5\" ry=\"7\" transform=\"rotate(30 17 37)\" fill=\"#fff\"/><ellipse cx=\"18\" cy=\"30\" rx=\"4.5\" ry=\"7\" transform=\"rotate(-25 18 30)\" fill=\"#fff\"/><ellipse cx=\"23\" cy=\"26\" rx=\"4.5\" ry=\"7\" transform=\"rotate(0 23 26)\" fill=\"#fff\"/><ellipse cx=\"27\" cy=\"31\" rx=\"4.5\" ry=\"7\" transform=\"rotate(25 27 31)\" fill=\"#fff\"/><ellipse cx=\"28\" cy=\"38\" rx=\"4.5\" ry=\"7\" transform=\"rotate(-25 28 38)\" fill=\"#fff\"/><ellipse cx=\"33\" cy=\"34\" rx=\"4.5\" ry=\"7\" transform=\"rotate(0 33 34)\" fill=\"#fff\"/><ellipse cx=\"38\" cy=\"40\" rx=\"4.5\" ry=\"7\" transform=\"rotate(30 38 40)\" fill=\"#fff\"/><path d=\"M20 70 l-6 12 M20 70 l0 14 M20 70 l6 12\" stroke-width=\"1.2\"/><path d=\"M22 69 Q50 50 78 69\" stroke-width=\"1.8\"/><path d=\"M50 56 l-3 -5 M50 56 l3 -5\" stroke-width=\"1\"/><path d=\"M80 70 Q78 58 74 52 M80 70 Q84 58 88 52\"/><ellipse cx=\"72\" cy=\"48\" rx=\"4\" ry=\"6\" transform=\"rotate(-20 72 48)\" fill=\"#fff\"/><ellipse cx=\"89\" cy=\"48\" rx=\"4\" ry=\"6\" transform=\"rotate(20 89 48)\" fill=\"#fff\"/><path d=\"M80 70 l-4 9 M80 70 l0 11 M80 70 l4 9\" stroke-width=\"1.2\"/>",
+"vusykyp": "<g transform=\"translate(6,0)\"><path d=\"M78 0 V100 M84 0 V100\"/><path d=\"M10 100 Q30 70 26 40 Q24 20 40 4\" stroke-width=\"2.5\"/><path d=\"M26 48 L22 52\"/><path d=\"M20 52 L6 48 L10 56 L-0 62 L10 66 L6 76 L18 70 L21 82 L25 70 L37 76 L33 66 L44 60 L32 56 L36 48 Z\" fill=\"#fff\"/><path d=\"M20 53 L21 78 M20 53 L6 61 M20 53 L39 61 M20 53 L10 70 M20 53 L32 70\" stroke-width=\".9\"/><path d=\"M28 30 Q50 26 66 30 Q76 32 78 38 Q87 40 84 46 Q76 48 78 52 Q87 56 84 60 Q78 62 80 64\"/><path d=\"M50 27 Q60 16 72 14 Q80 12 78 18 Q72 22 76 24\"/></g>",
+"koliuchkyp": "<path d=\"M4 90 Q50 64 97 26\" stroke-width=\"7\"/><path d=\"M4 90 Q50 64 97 26\" stroke=\"#fff\" stroke-width=\"4.4\"/><path d=\"M23 77 L20 57 L29 74Z\" fill=\"#fff\"/><path d=\"M47 63 L48 41 L53 60Z\" fill=\"#fff\"/><path d=\"M69 47 L74 27 L75 44Z\" fill=\"#fff\"/><path d=\"M28 79 q4 6 8 8\"/><ellipse cx=\"42\" cy=\"91\" rx=\"8\" ry=\"4\" transform=\"rotate(35 42 91)\" fill=\"#fff\"/><path d=\"M52 65 q4 6 8 8\"/><ellipse cx=\"66\" cy=\"77\" rx=\"8\" ry=\"4\" transform=\"rotate(35 66 77)\" fill=\"#fff\"/><path d=\"M74 49 q4 6 8 8\"/><ellipse cx=\"88\" cy=\"61\" rx=\"8\" ry=\"4\" transform=\"rotate(35 88 61)\" fill=\"#fff\"/><path d=\"M36 82 L48 89 M60 68 L72 75 M82 52 L94 59\" stroke-width=\".7\"/>",
+"nadzemna": "<path d=\"M40 40 Q34 24 26 16 M50 34 Q50 20 48 10 M60 40 Q68 24 76 16\"/><ellipse cx=\"20\" cy=\"10\" rx=\"9\" ry=\"6\" transform=\"rotate(35 20 10)\" fill=\"#fff\"/><ellipse cx=\"47\" cy=\"6\" rx=\"5\" ry=\"8\" fill=\"#fff\"/><ellipse cx=\"82\" cy=\"10\" rx=\"9\" ry=\"6\" transform=\"rotate(-35 82 10)\" fill=\"#fff\"/><circle cx=\"50\" cy=\"60\" r=\"26\" fill=\"#fff\"/><path d=\"M30 52 Q20 44 12 40 M70 52 Q80 44 88 40\" /><path d=\"M36 66 l-3 1 M64 70 l3 1 M50 74 l0 3 M42 54 l-2 -1\" stroke-width=\"1\"/><path d=\"M40 39 L40 46 M50 34 L50 42 M60 39 L60 45\" /><path d=\"M64 78 Q72 72 74 62\" stroke-width=\".8\"/><path d=\"M47 86 V92 M53 86 V92 M50 92 l-8 6 M50 92 l0 8 M50 92 l8 6\"/>",
+"korenevysche": "<path d=\"M2 32 H98\"/><path d=\"M8 28 l4 4 M88 28 l4 4\" stroke-width=\".8\"/><path d=\"M6 58 Q30 52 50 58 Q72 64 94 56\" stroke-width=\"10\"/><path d=\"M6 58 Q30 52 50 58 Q72 64 94 56\" stroke=\"#fff\" stroke-width=\"7.4\"/><path d=\"M24 51 v9 M44 53 v10 M64 57 v10 M84 54 v9\" stroke-width=\"1.1\"/><path d=\"M24 52 l-5 -5 l7 2 M64 58 l-5 -5 l7 2 M84 55 l-5 -5 l7 2\" stroke-width=\"1.1\"/><path d=\"M46 53 Q46 30 50 4\"/><path d=\"M48 26 Q36 20 28 10 Q42 14 48 24Z M49 16 Q60 10 66 2 Q58 12 50 19Z\" fill=\"#fff\"/><path d=\"M94 56 Q100 54 99 51 Q96 52 93 54\" fill=\"#fff\"/><path d=\"M24 61 l-4 14 M26 61 l4 12 M44 63 l-2 14 M64 67 l-3 14 M66 67 l5 11 M84 63 l2 13\" stroke-width=\"1\"/>",
+"pidzemna": "<path d=\"M14 56 Q6 52 2 44\" stroke-width=\"2\"/><path d=\"M14 58 C12 34 40 22 62 28 C86 34 92 58 80 72 C68 86 36 88 22 76 C17 71 14 65 14 58Z\" fill=\"#fff\"/><path d=\"M34 44 q4 -4 8 0 M58 38 q4 -4 8 0 M48 62 q4 -4 8 0 M72 56 q4 -4 8 0 M26 66 q4 -4 8 0\" stroke-width=\"1.2\"/><g fill=\"#1b1b1b\" stroke=\"none\"><circle cx=\"38\" cy=\"45.5\" r=\"1\"/><circle cx=\"62\" cy=\"39.5\" r=\"1\"/><circle cx=\"52\" cy=\"63.5\" r=\"1\"/><circle cx=\"76\" cy=\"57.5\" r=\"1\"/><circle cx=\"30\" cy=\"67.5\" r=\"1\"/><circle cx=\"46\" cy=\"36\" r=\"1\"/><circle cx=\"66\" cy=\"70\" r=\"1\"/><circle cx=\"58\" cy=\"52\" r=\"1\"/><circle cx=\"36\" cy=\"56\" r=\"1\"/><circle cx=\"80\" cy=\"46\" r=\"1\"/></g><path d=\"M66 80 Q78 74 82 64\" stroke-width=\".8\"/>",
+"tsybulyna": "<path d=\"M50 6 C54 22 82 32 82 62 C82 80 68 88 50 88 C32 88 18 80 18 62 C18 32 46 22 50 6Z\" fill=\"#fff\"/><path d=\"M50 14 C54 28 74 38 74 62 C74 76 64 82 50 82 C36 82 26 76 26 62 C26 38 46 28 50 14Z M50 22 C53 34 66 42 66 62 C66 72 60 77 50 77 C40 77 34 72 34 62 C34 42 47 34 50 22Z\" stroke-width=\"1.2\"/><path d=\"M50 30 C52 42 56 52 56 64 C56 70 53 73 50 73 C47 73 44 70 44 64 C44 52 48 42 50 30Z\" fill=\"#fff\"/><path d=\"M50 36 V70\" stroke-width=\".8\"/><path d=\"M32 85 H68 L64 92 H36Z\" fill=\"#fff\"/><path d=\"M40 92 l-6 8 M46 92 l-2 8 M54 92 l2 8 M60 92 l6 8\"/>",
+"bulbotsyb": "<path d=\"M46 36 Q48 18 50 6 Q52 18 54 36\" fill=\"#fff\"/><path d=\"M22 64 C20 44 34 34 50 34 C66 34 80 44 78 64 C76 80 64 86 50 86 C36 86 24 80 22 64Z\" fill=\"#fff\"/><path d=\"M28 48 L40 80 M38 40 L50 84 M50 36 L60 84 M62 38 L68 82 M72 46 L76 70 M26 60 L44 40 M30 74 L60 38 M44 84 L74 48 M58 84 L78 58\" stroke-width=\".7\"/><path d=\"M36 84 l-4 12 M50 86 v12 M64 84 l4 12\"/>",
+"koliuchkyl": "<path d=\"M66 54 H74 Q82 54 82 46 V34 Q82 26 88 26 Q94 26 94 34 V50 Q94 66 78 66 H66\" fill=\"#fff\"/><path d=\"M34 92 V30 Q34 12 50 12 Q66 12 66 30 V92Z\" fill=\"#fff\"/><path d=\"M42 92 V24 Q42 16 50 13 M58 92 V24 Q58 16 50 13 M50 13 V92 M88 26 V60\" stroke-width=\".8\"/><path d=\"M38 26 l-4 -3 M38 26 l4 -3 M38 26 l0 -5 M38 38 l-4 -3 M38 38 l4 -3 M38 38 l0 -5 M38 50 l-4 -3 M38 50 l4 -3 M38 50 l0 -5 M38 62 l-4 -3 M38 62 l4 -3 M38 62 l0 -5 M38 74 l-4 -3 M38 74 l4 -3 M38 74 l0 -5 M38 86 l-4 -3 M38 86 l4 -3 M38 86 l0 -5 M46 26 l-4 -3 M46 26 l4 -3 M46 26 l0 -5 M46 38 l-4 -3 M46 38 l4 -3 M46 38 l0 -5 M46 50 l-4 -3 M46 50 l4 -3 M46 50 l0 -5 M46 62 l-4 -3 M46 62 l4 -3 M46 62 l0 -5 M46 74 l-4 -3 M46 74 l4 -3 M46 74 l0 -5 M46 86 l-4 -3 M46 86 l4 -3 M46 86 l0 -5 M54 26 l-4 -3 M54 26 l4 -3 M54 26 l0 -5 M54 38 l-4 -3 M54 38 l4 -3 M54 38 l0 -5 M54 50 l-4 -3 M54 50 l4 -3 M54 50 l0 -5 M54 62 l-4 -3 M54 62 l4 -3 M54 62 l0 -5 M54 74 l-4 -3 M54 74 l4 -3 M54 74 l0 -5 M54 86 l-4 -3 M54 86 l4 -3 M54 86 l0 -5 M62 26 l-4 -3 M62 26 l4 -3 M62 26 l0 -5 M62 38 l-4 -3 M62 38 l4 -3 M62 38 l0 -5 M62 50 l-4 -3 M62 50 l4 -3 M62 50 l0 -5 M62 62 l-4 -3 M62 62 l4 -3 M62 62 l0 -5 M62 74 l-4 -3 M62 74 l4 -3 M62 74 l0 -5 M62 86 l-4 -3 M62 86 l4 -3 M62 86 l0 -5 M88 34 l-4 -3 M88 34 l4 -3 M88 34 l0 -5 M88 46 l-4 -3 M88 46 l4 -3 M88 46 l0 -5 M76 60 l-4 -3 M76 60 l4 -3 M76 60 l0 -5\" stroke-width=\".9\"/><path d=\"M22 92 H78 M26 92 L30 99 H70 L74 92\"/>",
+"vusykyl": "<path d=\"M50 94 Q34 96 30 86 Q42 84 50 92Z M50 94 Q66 96 70 86 Q58 84 50 92Z\" fill=\"#fff\"/><path d=\"M50 100 Q50 70 50 44\"/><ellipse cx=\"37\" cy=\"78\" rx=\"12\" ry=\"6.5\" transform=\"rotate(-20 37 78)\" fill=\"#fff\"/><ellipse cx=\"63\" cy=\"78\" rx=\"12\" ry=\"6.5\" transform=\"rotate(20 63 78)\" fill=\"#fff\"/><ellipse cx=\"37\" cy=\"60\" rx=\"12\" ry=\"6.5\" transform=\"rotate(-20 37 60)\" fill=\"#fff\"/><ellipse cx=\"63\" cy=\"60\" rx=\"12\" ry=\"6.5\" transform=\"rotate(20 63 60)\" fill=\"#fff\"/><path d=\"M50 44 Q40 34 34 24 Q30 16 36 14 Q42 14 38 20 M50 44 Q52 30 50 18 Q48 8 54 8 Q58 10 54 14 M50 44 Q62 36 66 26 Q70 18 76 20 Q78 26 72 26\"/>",
+"peliustky": "<g transform=\"rotate(0 50 50)\"><ellipse cx=\"50\" cy=\"26\" rx=\"13\" ry=\"19\" fill=\"#fff\"/><path d=\"M50 40 V12 M50 34 L45 22 M50 34 L55 22\" stroke-width=\".8\"/></g><g transform=\"rotate(72 50 50)\"><ellipse cx=\"50\" cy=\"26\" rx=\"13\" ry=\"19\" fill=\"#fff\"/><path d=\"M50 40 V12 M50 34 L45 22 M50 34 L55 22\" stroke-width=\".8\"/></g><g transform=\"rotate(144 50 50)\"><ellipse cx=\"50\" cy=\"26\" rx=\"13\" ry=\"19\" fill=\"#fff\"/><path d=\"M50 40 V12 M50 34 L45 22 M50 34 L55 22\" stroke-width=\".8\"/></g><g transform=\"rotate(216 50 50)\"><ellipse cx=\"50\" cy=\"26\" rx=\"13\" ry=\"19\" fill=\"#fff\"/><path d=\"M50 40 V12 M50 34 L45 22 M50 34 L55 22\" stroke-width=\".8\"/></g><g transform=\"rotate(288 50 50)\"><ellipse cx=\"50\" cy=\"26\" rx=\"13\" ry=\"19\" fill=\"#fff\"/><path d=\"M50 40 V12 M50 34 L45 22 M50 34 L55 22\" stroke-width=\".8\"/></g><circle cx=\"50\" cy=\"50\" r=\"9\" fill=\"#fff\"/><path d=\"M50 50 l-6 -8 M50 50 l6 -8 M50 50 l-9 2 M50 50 l9 2 M50 50 l0 9\" stroke-width=\".9\"/><g fill=\"#1b1b1b\" stroke=\"none\"><circle cx=\"44\" cy=\"42\" r=\"1\"/><circle cx=\"56\" cy=\"42\" r=\"1\"/><circle cx=\"41\" cy=\"52\" r=\"1\"/><circle cx=\"59\" cy=\"52\" r=\"1\"/><circle cx=\"50\" cy=\"59\" r=\"1\"/></g>",
+"miasysti": "<g transform=\"rotate(-55 50 90)\"><path d=\"M50 90 C40 70 42 40 50 10 C58 40 60 70 50 90Z\" fill=\"#fff\"/><path d=\"M50 84 V22\" stroke-width=\".8\"/><path d=\"M44 70 l-2 -1 M43 56 l-2 -1 M44 42 l-2 -1 M56 70 l2 -1 M57 56 l2 -1 M56 42 l2 -1\" stroke-width=\"1\"/></g><g transform=\"rotate(55 50 90)\"><path d=\"M50 90 C40 70 42 40 50 10 C58 40 60 70 50 90Z\" fill=\"#fff\"/><path d=\"M50 84 V22\" stroke-width=\".8\"/><path d=\"M44 70 l-2 -1 M43 56 l-2 -1 M44 42 l-2 -1 M56 70 l2 -1 M57 56 l2 -1 M56 42 l2 -1\" stroke-width=\"1\"/></g><g transform=\"rotate(-28 50 90)\"><path d=\"M50 90 C40 70 42 40 50 10 C58 40 60 70 50 90Z\" fill=\"#fff\"/><path d=\"M50 84 V22\" stroke-width=\".8\"/><path d=\"M44 70 l-2 -1 M43 56 l-2 -1 M44 42 l-2 -1 M56 70 l2 -1 M57 56 l2 -1 M56 42 l2 -1\" stroke-width=\"1\"/></g><g transform=\"rotate(28 50 90)\"><path d=\"M50 90 C40 70 42 40 50 10 C58 40 60 70 50 90Z\" fill=\"#fff\"/><path d=\"M50 84 V22\" stroke-width=\".8\"/><path d=\"M44 70 l-2 -1 M43 56 l-2 -1 M44 42 l-2 -1 M56 70 l2 -1 M57 56 l2 -1 M56 42 l2 -1\" stroke-width=\"1\"/></g><g transform=\"rotate(0 50 90)\"><path d=\"M50 90 C40 70 42 40 50 10 C58 40 60 70 50 90Z\" fill=\"#fff\"/><path d=\"M50 84 V22\" stroke-width=\".8\"/><path d=\"M44 70 l-2 -1 M43 56 l-2 -1 M44 42 l-2 -1 M56 70 l2 -1 M57 56 l2 -1 M56 42 l2 -1\" stroke-width=\"1\"/></g><path d=\"M30 92 H70 L66 99 H34Z\" fill=\"#fff\"/>",
+"pastky": "<path d=\"M50 98 Q42 80 50 62 Q58 80 50 98Z\" fill=\"#fff\"/><path d=\"M50 62 V98\" stroke-width=\".8\"/><path d=\"M50 60 C24 62 12 40 24 22 C34 10 48 30 50 60Z\" fill=\"#fff\"/><path d=\"M50 60 C76 62 88 40 76 22 C66 10 52 30 50 60Z\" fill=\"#fff\"/><path d=\"M24 22 l-6 -4 M20 30 l-7 -2 M19 39 l-7 0 M22 48 l-6 3 M28 55 l-5 4 M30 15 l-3 -6 M38 15 l0 -7 M45 22 l3 -6 M76 22 l6 -4 M80 30 l7 -2 M81 39 l7 0 M78 48 l6 3 M72 55 l5 4 M70 15 l3 -6 M62 15 l-0 -7 M55 22 l-3 -6\" stroke-width=\"1\"/><path d=\"M34 40 l3 -3 M40 48 l3 -3 M66 40 l-3 -3 M60 48 l-3 -3\" stroke-width=\"1\"/><g fill=\"#1b1b1b\" stroke=\"none\"><circle cx=\"30\" cy=\"32\" r=\"1\"/><circle cx=\"36\" cy=\"26\" r=\"1\"/><circle cx=\"26\" cy=\"42\" r=\"1\"/><circle cx=\"70\" cy=\"32\" r=\"1\"/><circle cx=\"64\" cy=\"26\" r=\"1\"/><circle cx=\"74\" cy=\"42\" r=\"1\"/></g>",
+"luski": "<path d=\"M22 72 Q14 70 10 77 Q18 81 27 80\" fill=\"#fff\"/><path d=\"M50 4 C56 24 84 34 82 62 C80 82 66 90 50 90 C34 90 20 82 18 62 C16 34 44 24 50 4Z\" fill=\"#fff\"/><path d=\"M50 6 C42 30 28 48 32 80 M50 6 C58 30 72 48 68 80 M50 10 C48 40 46 64 50 88 M50 6 C36 34 22 50 24 70 M50 6 C64 34 78 50 76 70\" stroke-width=\".9\"/><path d=\"M72 40 l6 4 M74 48 l6 4 M76 56 l5 4 M76 64 l4 4\" stroke-width=\".7\"/><path d=\"M40 90 l-4 8 M46 91 l-1 8 M54 91 l1 8 M60 90 l4 8\"/>"
+};
+  function iconNmt(id) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICON_NMT[id] + '</g></svg>'; }
+
+  /* ---------- Дані ---------- */
+  var ORGAN = { k: "Корінь", p: "Пагін", l: "Листок" };
+  var ORGAN_GEN = { k: "кореня", p: "пагона", l: "листка" };
+  var TIE_VUSYKY = "Прикріплення до опори";
+  var MODS = [
+    { id: "koreneplid", o: "k", name: "Коренеплід", icon: "koreneplid", fn: "Запасає поживні речовини в потовщеному головному корені", ex: ["морква", "буряк", "редька", "хрін", "петрушка"] },
+    { id: "bulbokoreni", o: "k", name: "Бульбокорені", icon: "bulbokoreni", fn: "Запасають поживні речовини додаткові та бічні корені", ex: ["жоржина", "батат"] },
+    { id: "povitriani", o: "k", name: "Повітряні корені", icon: "povitriani", fn: "Вбирають воду з повітря. Це додаткові корені рослин-епіфітів, що живуть на інших деревах", ex: ["орхідеї"] },
+    { id: "dyhalni", o: "k", name: "Дихальні корені (пневматофори)", icon: "dyhalni", fn: "Забезпечують дихання болотних рослин", ex: ["болотний кипарис", "мангрові дерева"] },
+    { id: "oporni", o: "k", name: "Опорні корені", icon: "oporni", fn: "Створюють додаткову опору крони дерева", ex: ["фікус", "кукурудза"] },
+    { id: "prysoski", o: "k", name: "Корені-присоски (гаусторії)", icon: "prysoski", fn: "Висмоктують поживні речовини з господаря у паразитичних рослин", ex: ["омела", "повитиця"] },
+    { id: "prychipky", o: "k", name: "Корені-причіпки", icon: "prychipky", fn: "Закріплюють рослину на опорі", ex: ["плющ"] },
+
+    { id: "vus", o: "p", name: "Вуса", icon: "vus", fn: "Вегетативне розмноження", ex: ["суниця", "зеленчук"] },
+    { id: "vusykyp", o: "p", name: "Вусики (пагін)", icon: "vusykyp", fn: TIE_VUSYKY, ex: ["виноград", "огірки", "гарбуз"],
+      trap: "Вусики винограду, огірків і гарбуза це видозміна пагона, а вусики гороху й чини це видозміна листка." },
+    { id: "koliuchkyp", o: "p", name: "Колючки (пагін)", icon: "koliuchkyp", fn: "Зменшують випаровування води і захищають від поїдання", ex: ["лимон", "глід", "дикі яблуні", "терен", "груші", "сливи"],
+      trap: "Колючки глоду, терену, лимона, груші й сливи це видозміна пагона, а кактуса, барбарису й молочаю це видозміна листка." },
+    { id: "nadzemna", o: "p", name: "Надземні стеблові бульби", icon: "nadzemna", fn: "Запасання речовин у головному стеблі", ex: ["капуста кольрабі"] },
+    { id: "korenevysche", o: "p", name: "Кореневище", icon: "korenevysche", fn: "Вегетативне розмноження і запасання поживних речовин", ex: ["конвалія", "валеріана", "пирій", "півники"],
+      trap: "Попри назву, кореневище це видозміна пагона, а не кореня." },
+    { id: "pidzemna", o: "p", name: "Підземні бульби", icon: "pidzemna", fn: "Запасання поживних речовин у міжвузлях стебла", ex: ["картопля", "топінамбур"],
+      trap: "Картопля не корінь. Бульба картоплі це видозмінений пагін, а на ній є вічка (бруньки)." },
+    { id: "tsybulyna", o: "p", name: "Цибулина", icon: "tsybulyna", fn: "Накопичення поживних речовин у внутрішніх листках", ex: ["цибуля", "часник", "тюльпани", "нарциси"],
+      trap: "Цибулина це видозміна пагона, а от її сухі луски це вже видозміна листків." },
+    { id: "bulbotsyb", o: "p", name: "Бульбоцибулини", icon: "bulbotsyb", fn: "Підземна видозміна пагона, що запасає поживні речовини", ex: ["шафран"] },
+
+    { id: "koliuchkyl", o: "l", name: "Колючки (листок)", icon: "koliuchkyl", fn: "Захист та зменшення випаровування води", ex: ["кактус", "барбарис", "молочай"],
+      trap: "Колючки кактуса, барбарису й молочаю це видозміна листка, а глоду, терену й лимона це видозміна пагона." },
+    { id: "vusykyl", o: "l", name: "Вусики (листок)", icon: "vusykyl", fn: TIE_VUSYKY, ex: ["горох", "чина"],
+      trap: "Вусики гороху й чини це видозміна листка, а винограду, огірків і гарбуза це видозміна пагона." },
+    { id: "peliustky", o: "l", name: "Пелюстки квіток", icon: "peliustky", fn: "Приваблюють запилювачів", ex: ["пелюстки будь-якої квітки"] },
+    { id: "miasysti", o: "l", name: "М'ясисті листки", icon: "miasysti", fn: "Запас води і певних речовин", ex: ["алое", "очиток", "сукуленти"] },
+    { id: "pastky", o: "l", name: "Ловильні пастки", icon: "pastky", fn: "Вловлюють комах (хижі рослини)", ex: ["росичка", "непентес", "венерина мухоловка"] },
+    { id: "luski", o: "l", name: "Сухі луски", icon: "luski", fn: "Захищають цибулину ззовні", ex: ["цибуля", "часник"],
+      trap: "Сухі луски цибулі це видозмінені листки, а сама цибулина це видозміна пагона." }
+  ];
+  var BY = {};
+  MODS.forEach(function (m) { BY[m.id] = m; });
+  function modsOf(o) { return MODS.filter(function (m) { return m.o === o; }); }
+
+  var SORT = [
+    ["Морква: їстівна частина", "koreneplid"], ["Буряк: їстівна частина", "koreneplid"], ["Жоржина: потовщені запасні утвори", "bulbokoreni"],
+    ["Батат: їстівні клубні", "bulbokoreni"], ["Орхідея-епіфіт: утвори, що вбирають воду з повітря", "povitriani"],
+    ["Мангрові дерева: «шипи», що стирчать з мулу для дихання", "dyhalni"], ["Кукурудза: додаткова опора біля основи стебла", "oporni"],
+    ["Повитиця: присоски на рослині-господарі", "prysoski"], ["Плющ: частини, якими чіпляється за стіну", "prychipky"],
+    ["Суниця: вуса", "vus"], ["Виноград: вусики", "vusykyp"], ["Огірок: вусики", "vusykyp"], ["Глід: колючки", "koliuchkyp"],
+    ["Терен: колючки", "koliuchkyp"], ["Лимон: колючки", "koliuchkyp"], ["Кольрабі: потовщене «яблуко»", "nadzemna"],
+    ["Конвалія: кореневище", "korenevysche"], ["Пирій: кореневище", "korenevysche"], ["Картопля: бульба", "pidzemna"],
+    ["Топінамбур: бульба", "pidzemna"], ["Тюльпан: цибулина", "tsybulyna"], ["Часник: цибулина", "tsybulyna"],
+    ["Шафран: бульбоцибулина", "bulbotsyb"], ["Барбарис: колючки", "koliuchkyl"], ["Кактус: колючки", "koliuchkyl"],
+    ["Молочай: колючки", "koliuchkyl"], ["Горох: вусики", "vusykyl"], ["Чина: вусики", "vusykyl"], ["Квітка: пелюстки", "peliustky"],
+    ["Алое: товсті соковиті листки", "miasysti"], ["Очиток: товсті соковиті листки", "miasysti"], ["Росичка: клейкі «пастки»", "pastky"],
+    ["Венерина мухоловка: «пастка»", "pastky"], ["Цибуля: сухі луски зверху", "luski"]
+  ].map(function (a) { return { t: a[0], m: a[1] }; });
+
+  var PRAISE_RIGHT = ["Так тримати!", "Правильно!", "Молодець!", "Супер!", "Чудово!", "Точно в ціль!", "Відмінно!"];
+  var WRONG_LEAD = ["Майже!", "Нічого, бува.", "Не страшно, запам'ятаємо."];
+
+  /* ---------- Стан ---------- */
+  var S = { tab: "atlas", organ: "k", sel: "koreneplid", studied: { koreneplid: 1 }, sort: null, pairs: null };
+  var app = document.getElementById("app");
+  var tabsEl = document.getElementById("tabs");
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pick(arr, n) { return arr[n % arr.length]; }
+  function count(o) { return Object.keys(o).length; }
+
+  function renderTabs() {
+    var list = [["atlas", "Атлас"], ["sort", "Сортування"], ["pairs", "Пари"]];
+    tabsEl.innerHTML = list.map(function (t) {
+      return '<button class="tab" role="tab" type="button" data-act="tab" data-v="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + '</button>';
+    }).join("");
+  }
+
+  /* ---------- Атлас ---------- */
+  function atlasHtml() {
+    var m = BY[S.sel];
+    var chips = ["k", "p", "l"].map(function (o) {
+      var done = modsOf(o).filter(function (x) { return S.studied[x.id]; }).length;
+      return '<button class="chip" type="button" data-act="organ" data-v="' + o + '" aria-pressed="' + (S.organ === o) + '">' + ORGAN[o] +
+        ' <span class="n">' + done + '/' + modsOf(o).length + '</span></button>';
+    }).join("");
+    var total = count(S.studied);
+    var detail =
+      '<div class="detail" id="detail"><div class="art">' + icon(m.icon) + '</div><div class="txt">' +
+      '<span class="pill">Видозміна ' + ORGAN_GEN[m.o] + '</span><h3>' + m.name + '</h3>' +
+      '<div><div class="lbl">Функція</div><p>' + m.fn + '</p></div>' +
+      '<div><div class="lbl">Приклади</div><div class="ex">' + m.ex.map(function (e) { return '<span>' + e + '</span>'; }).join("") + '</div></div>' +
+      (m.trap ? '<div class="trap"><b>Пастка НМТ.</b> ' + m.trap + '</div>' : '') +
+      '</div></div>';
+    var grid = modsOf(S.organ).map(function (x) {
+      return '<button class="mod" type="button" data-act="mod" data-v="' + x.id + '"' + (x.id === S.sel ? ' aria-current="true"' : '') + '>' +
+        (S.studied[x.id] ? '<span class="ok" aria-label="вивчено">✓</span>' : '') +
+        '<div class="ico">' + icon(x.icon) + '</div><div class="nm">' + x.name + '</div></button>';
+    }).join("");
+    var praise = total === MODS.length
+      ? '<div class="callout"><strong>Усі ' + MODS.length + ' видозмін вивчено!</strong> Тепер час перевірити себе у вкладці «Сортування».</div>'
+      : '<div class="callout"><strong>Тицяй на картки.</strong> Відкрий усі ' + MODS.length + ' видозмін і дізнайся функцію та приклади. Вивчено: <strong>' + total + ' з ' + MODS.length + '</strong>.</div>';
+    return '<div class="card">' + praise + '<div class="organs">' + chips + '</div>' + detail + '<div class="grid">' + grid + '</div></div>';
+  }
+
+  /* ---------- Сортування ---------- */
+  function startSort() {
+    S.sort = { items: shuffle(SORT).slice(0, 15), i: 0, score: 0, streak: 0, missed: [], chosen: null, done: false };
+  }
+  function sortHtml() {
+    var s = S.sort;
+    if (!s) {
+      return '<div class="card"><div class="callout"><strong>15 раундів.</strong> Побачиш рослину і її частину. Вирішуй, чи це видозміна кореня, пагона чи листка. Тут чекають пастки: кореневище, колючки, вусики й цибулина.</div>' +
+        '<button class="btn" type="button" data-act="sortstart">Почати гру</button></div>';
+    }
+    if (s.done) return sortResultHtml();
+    var it = s.items[s.i];
+    var pct = Math.round((s.i / s.items.length) * 100);
+    var correct = BY[it.m].o;
+    var opts = ["k", "p", "l"].map(function (o) {
+      var cls = "opt";
+      if (s.chosen) {
+        if (o === correct) cls += " right"; else if (o === s.chosen) cls += " wrong"; else cls += " dim";
+      }
+      return '<button class="' + cls + '" type="button" data-act="sortans" data-v="' + o + '"' + (s.chosen ? " disabled" : "") + '>' + ORGAN[o] + '</button>';
+    }).join("");
+    var fb = "";
+    if (s.chosen) {
+      var ok = s.chosen === correct;
+      var verdict, extra = "";
+      if (ok) {
+        verdict = pick(PRAISE_RIGHT, s.i + s.score);
+        if (s.streak === 3) extra = " Уже 3 поспіль!";
+        else if (s.streak === 5) extra = " П'ять поспіль, ти в ударі!";
+        else if (s.streak === 8) extra = " Вісім поспіль, це рівень НМТ!";
+        else if (s.streak === 10) extra = " Десять поспіль, неймовірно!";
+      } else {
+        verdict = pick(WRONG_LEAD, s.i) + " Правильна відповідь: " + ORGAN[correct].toLowerCase() + ".";
+      }
+      var last = s.i === s.items.length - 1;
+      var mm = BY[it.m];
+      fb = '<div class="feedback ' + (ok ? "good" : "bad") + '"><div class="verdict">' + verdict + extra + '</div>' +
+        '<p><b>' + mm.name + '.</b> ' + mm.fn + '.</p>' + (mm.trap ? '<p><b>Пастка НМТ.</b> ' + mm.trap + '</p>' : '') + '</div>' +
+        '<button class="btn" type="button" data-act="sortnext">' + (last ? "Побачити результат" : "Далі") + '</button>';
+    }
+    return '<div class="progress"><div class="progress-row"><span>Раунд ' + (s.i + 1) + ' з ' + s.items.length + '</span>' +
+      '<span>' + (s.streak >= 3 ? '<span class="streak">Серія: ' + s.streak + ' поспіль</span>' : 'Балів: ' + s.score) + '</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="card"><h2 class="q">Це видозміна кореня, пагона чи листка?</h2><div class="item"><div class="pic">' + iconNmt(BY[it.m].icon) + '</div>' + it.t + '</div>' +
+      '<div class="opts3">' + opts + '</div>' + fb + '</div>';
+  }
+  function sortResultHtml() {
+    var s = S.sort, n = s.items.length, title, text;
+    if (s.score === n) { title = "Ідеально! Без жодної помилки!"; text = "Ти не потрапив у жодну пастку. Видозміни органів рослин для тебе більше не таємниця!"; }
+    else if (s.score >= 12) { title = "Супер результат!"; text = "Ти чудово орієнтуєшся у видозмінах. Ще один круг по помилках і буде повний бал."; }
+    else if (s.score >= 8) { title = "Гарний результат, ти на правильному шляху!"; text = "Основа вже є. Загляни в атлас, повтори пастки НМТ і спробуй ще раз."; }
+    else { title = "Хороший старт, далі буде краще!"; text = "Видозміни люблять тренування. Пройди атлас і зіграй ще раз, у тебе вийде."; }
+    var review = "";
+    if (s.missed.length) {
+      review = '<h3>Над чим ще попрацювати</h3><ul class="review">' + s.missed.map(function (idx) {
+        var it = s.items[idx], m = BY[it.m];
+        return '<li><b>' + it.t + '.</b> Це ' + m.name.toLowerCase() + ', тобто видозміна ' + ORGAN_GEN[m.o] + '.</li>';
+      }).join("") + '</ul>';
+    }
+    return '<div class="progress"><div class="progress-row"><span>Гру завершено</span><span>' + n + ' з ' + n + '</span></div><div class="bar"><i style="width:100%"></i></div></div>' +
+      '<div class="card"><div class="score"><div class="big">' + s.score + '<small> / ' + n + '</small></div><h2>' + title + '</h2><p>' + text + '</p></div>' +
+      review + '<button class="btn" type="button" data-act="sortstart">Зіграти ще раз</button></div>';
+  }
+
+  /* ---------- Пари ---------- */
+  function startPairs() {
+    var used = {}, chosen = [];
+    shuffle(MODS).forEach(function (m) {
+      if (chosen.length < 6 && !used[m.fn]) { used[m.fn] = 1; chosen.push(m); }
+    });
+    S.pairs = { left: chosen, right: shuffle(chosen), matched: {}, selL: null, selR: null, wrongL: null, wrongR: null, mistakes: 0 };
+  }
+  function pairsHtml() {
+    var p = S.pairs;
+    if (!p) {
+      return '<div class="card"><div class="callout"><strong>Знайди пару.</strong> Тицяй видозміну ліворуч, а потім її функцію праворуч. Шість пар, чим менше помилок, тим краще.</div>' +
+        '<button class="btn" type="button" data-act="pairsstart">Почати</button></div>';
+    }
+    var matched = count(p.matched);
+    var left = p.left.map(function (m) {
+      var cls = "pb name" + (p.matched[m.id] ? " done" : "") + (p.selL === m.id ? " sel" : "") + (p.wrongL === m.id ? " shake" : "");
+      return '<button class="' + cls + '" type="button" data-act="pl" data-v="' + m.id + '"' + (p.matched[m.id] ? " disabled" : "") + '><small>Видозміна ' + ORGAN_GEN[m.o] + '</small>' + m.name + '</button>';
+    }).join("");
+    var right = p.right.map(function (m) {
+      var cls = "pb" + (p.matched[m.id] ? " done" : "") + (p.selR === m.id ? " sel" : "") + (p.wrongR === m.id ? " shake" : "");
+      return '<button class="' + cls + '" type="button" data-act="pr" data-v="' + m.id + '"' + (p.matched[m.id] ? " disabled" : "") + '>' + m.fn + '</button>';
+    }).join("");
+    var out = '<div class="progress"><div class="progress-row"><span>Знайдено пар: ' + matched + ' з 6</span><span>Помилок: ' + p.mistakes + '</span></div>' +
+      '<div class="bar"><i style="width:' + Math.round(matched / 6 * 100) + '%"></i></div></div>' +
+      '<div class="card"><div class="pairs"><div class="col"><h3>Видозміна</h3>' + left + '</div><div class="col"><h3>Функція</h3>' + right + '</div></div>';
+    if (matched === 6) {
+      var title, text;
+      if (p.mistakes === 0) { title = "Без жодної помилки! Ідеально!"; text = "Усі шість пар з першого разу. Так тримати, на НМТ ти їх розкидаєш!"; }
+      else if (p.mistakes <= 3) { title = "Супер, майже без помилок!"; text = "Помилок було зовсім небагато (" + p.mistakes + "). Ще раунд і буде чисто."; }
+      else { title = "Молодець, що дійшов до кінця!"; text = "Помилок було " + p.mistakes + ", але тепер пари вже запам'ятались. Зіграй ще раз."; }
+      out += '<div class="feedback good"><div class="verdict">' + title + '</div><p>' + text + '</p></div><button class="btn" type="button" data-act="pairsstart">Нова гра</button>';
+    }
+    return out + '</div>';
+  }
+
+  /* ---------- Рендер і події ---------- */
+  function render() {
+    renderTabs();
+    app.innerHTML = S.tab === "atlas" ? atlasHtml() : S.tab === "sort" ? sortHtml() : pairsHtml();
+  }
+
+  function tryPair() {
+    var p = S.pairs;
+    if (!p.selL || !p.selR) return;
+    if (p.selL === p.selR) {
+      p.matched[p.selL] = 1; p.selL = null; p.selR = null;
+    } else {
+      p.mistakes++; p.wrongL = p.selL; p.wrongR = p.selR; p.selL = null; p.selR = null;
+      setTimeout(function () { if (S.pairs === p) { p.wrongL = null; p.wrongR = null; if (S.tab === "pairs") render(); } }, 450);
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act"), v = el.getAttribute("data-v");
+    if (act === "tab") { S.tab = v; render(); return; }
+    if (act === "organ") { S.organ = v; render(); return; }
+    if (act === "mod") {
+      S.sel = v; S.studied[v] = 1; render();
+      var d = document.getElementById("detail");
+      if (d && d.scrollIntoView) d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    if (act === "sortstart") { startSort(); render(); window.scrollTo(0, 0); return; }
+    if (act === "sortans") {
+      var s = S.sort; if (s.chosen) return;
+      s.chosen = v;
+      if (v === BY[s.items[s.i].m].o) { s.score++; s.streak++; } else { s.streak = 0; s.missed.push(s.i); }
+      render();
+      var nb = app.querySelector('[data-act="sortnext"]');
+      if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    if (act === "sortnext") {
+      var s2 = S.sort;
+      if (s2.i === s2.items.length - 1) s2.done = true; else { s2.i++; s2.chosen = null; }
+      render(); window.scrollTo(0, 0); return;
+    }
+    if (act === "pairsstart") { startPairs(); render(); window.scrollTo(0, 0); return; }
+    if (act === "pl") { var p = S.pairs; p.selL = p.selL === v ? null : v; tryPair(); render(); return; }
+    if (act === "pr") { var p2 = S.pairs; p2.selR = p2.selR === v ? null : v; tryPair(); render(); return; }
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
